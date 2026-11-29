@@ -114,7 +114,8 @@ def main():
 
     health_port = int(get_config("HEALTH_PORT", "8080") or 0)
     if health_port:
-        host = get_config("HEALTH_HOST", "127.0.0.1")
+        # 修正重點：預設改為 "0.0.0.0"，允許 Cloud Run 外部負載平衡器連線進來
+        host = get_config("HEALTH_HOST", "0.0.0.0")
         runtime.start_health_server(host, health_port)
         log(f"健康檢查：http://{host}:{health_port}/health")
 
